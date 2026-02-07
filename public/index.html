@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Бүртгэл</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Бүртгэл</h1>
+      <form id="regForm" class="card">
+        <label>
+          <span class="label">Овог</span>
+          <input name="surname" type="text" required />
+        </label>
+
+        <label>
+          <span class="label">Нэр</span>
+          <input name="name" type="text" required />
+        </label>
+
+        <label>
+          <span class="label">Утасны дугаар</span>
+          <input name="phone" type="tel" pattern="[0-9+\-() ]{6,20}" required />
+        </label>
+
+        <label>
+          <span class="label">Имэйл</span>
+          <input name="email" type="email" required placeholder="example@domain.com" />
+          <small class="hint">Жишээ: example@domain.com</small>
+        </label>
+
+        <button type="submit" class="btn">Бүртгүүлэх</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

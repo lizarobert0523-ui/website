@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бүртгэл</title>
+    <style>
+      :root{--primary:#b91c1c;--primary-600:#991616;--muted:#6b7280;--bg:#fbfaf9;--card:#ffffff}
+      body{font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#fff 0%,#fbfaf9 100%);color:#0f172a;margin:0;padding:0}
+      .container{max-width:600px;margin:64px auto;background:var(--card);border-radius:10px;box-shadow:0 10px 30px rgba(185,28,28,0.06);padding:32px;border-left:6px solid rgba(185,28,28,0.12)}
+      h1{color:var(--primary);margin:0 0 8px;font-size:26px;font-weight:600}
+      label{display:block;margin-top:14px;color:#334155;font-size:13px}
+      input{width:100%;padding:12px 14px;margin-top:8px;border:1px solid #e9eef2;border-radius:8px;font-size:15px;outline:none;transition:box-shadow .12s, border-color .12s}
+      input:focus{border-color:var(--primary);box-shadow:0 6px 18px rgba(185,28,28,0.06)}
+      .muted{font-size:13px;color:var(--muted);margin-top:6px}
+      .btn{display:inline-block;margin-top:20px;padding:12px 18px;background:var(--primary);color:#fff;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+      .btn:hover{background:var(--primary-600)}
+      .flash{margin:12px 0;padding:10px;border-radius:8px}
+      .error{background:#fff5f5;border:1px solid #ffd6d6;color:#8b1e1e}
+      .success{background:#fff7ed;border:1px solid #ffd8bf;color:#7c2d12}
+      .example{font-family:monospace;background:#f8fafb;padding:6px;border-radius:6px;display:inline-block;margin-top:6px;border:1px solid #f1f5f9}
+      .top-note{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+      .brand{font-weight:700;color:var(--primary);letter-spacing:0.2px}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-note">
+        <div>
+          <div class="brand">Бизнес Бүртгэл</div>
+          <h1>Бүртгэл</h1>
+        </div>
+        <div class="muted">Minimal · Professional</div>
+      </div>
+      <p class="muted">Овог, нэр, утас, имэйл-ийг бүртгэнэ. Имэйл жишээ: <span class="example">example@domain.com</span></p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="flash {{ 'error' if category=='error' else 'success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" novalidate>
+        <label>Овог</label>
+        <input name="surname" value="{{ surname|default('') }}" required />
+
+        <label>Нэр</label>
+        <input name="name" value="{{ name|default('') }}" required />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label>Утас</label>
+            <input name="phone" value="{{ phone|default('') }}" placeholder="+976 99 123456" required />
+          </div>
+          <div>
+            <label>Дуртай өнгө</label>
+            <input name="color" value="{{ color|default('') }}" placeholder="Жишээ: Улаан, Цэнхэр" />
+          </div>
+        </div>
+
+        <label>И-мэйл</label>
+        <input name="email" value="{{ email|default('') }}" placeholder="example@domain.com" required />
+
+        <button class="btn" type="submit">Бүртгүүлэх</button>
+      </form>
+    </div>
+  </body>
+</html>

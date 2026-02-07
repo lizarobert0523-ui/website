@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бүртгэл амжилттай</title>
+    <style>
+      :root{--primary:#b91c1c;--bg:#fbfaf9}
+      body{font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#fff 0%,#fbfaf9 100%);color:#0f172a;margin:0;padding:0}
+      .container{max-width:600px;margin:64px auto;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(185,28,28,0.06);padding:32px;text-align:center;border-left:6px solid rgba(185,28,28,0.12)}
+      h1{color:var(--primary);margin:0 0 12px;font-size:22px}
+      p{color:#334155}
+      a{display:inline-block;margin-top:18px;padding:12px 16px;background:var(--primary);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Бүртгэл амжилттай</h1>
+      <p>Тавтай морилно уу, {{ surname }} {{ name }}. Таны мэдээллийг хадгаллаа.</p>
+      {% if color %}
+        <p>Дуртай өнгө: {{ color }}</p>
+      {% endif %}
+      <a href="/">Буцах</a>
+    </div>
+  </body>
+</html>
